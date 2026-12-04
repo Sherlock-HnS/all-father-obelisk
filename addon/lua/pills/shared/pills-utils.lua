@@ -57,7 +57,7 @@ function FVJOHNNY_PILLS:GetPuppetOwner(ent)
     if ent:GetClass() ~= "pill_puppet" then return nil end
 
     for k,v in pairs(player.GetAll()) do
-        if IsValid(v.pk_pill_ent) and v.pk_pill_ent:GetPuppet() == ent then
+        if IsValid(v.pk_pill_ent) and v.pk_pill_ent.GetPuppet and v.pk_pill_ent:GetPuppet() == ent then
             return v
         end
     end
@@ -67,8 +67,10 @@ end
 function FVJOHNNY_PILLS:GetPuppet(ply)
     if not IsValid(ply) then return nil end
     if not ply:IsPlayer() then return nil end
-    if not IsValid(ply.pk_pill_ent) or not IsValid(ply.pk_pill_ent:GetPuppet()) then return nil end
-    return ply.pk_pill_ent:GetPuppet()
+    -- nem toda entidade de pill tem puppet (ou já recebeu as variáveis de rede)
+    local pill = ply.pk_pill_ent
+    if not IsValid(pill) or not pill.GetPuppet or not IsValid(pill:GetPuppet()) then return nil end
+    return pill:GetPuppet()
 end
 
 function FVJOHNNY_PILLS:PrintPillSequences(ply)
